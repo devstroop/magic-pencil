@@ -1,0 +1,27 @@
+# Dependencies
+node_modules
+packages/*/node_modules
+packages/*/dist
+packages/*/tests
+packages/*/scripts
+
+# Version control
+.git
+.gitignore
+.gitattributes
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode
+.idea
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test fixtures (large binary files)
+tests/fixtures/*.fig
+tests/fixtures/*.pen

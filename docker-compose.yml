@@ -1,0 +1,38 @@
+# ── Docker Compose for OpenPencil Server (Production) ─��
+services:
+  openpencil-server:
+    image: openpencil-server:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "7600:7600"
+    volumes:
+      - /data:/data
+    env_file:
+      - /data/config/server.env
+    environment:
+      - PORT=7600
+      - HOST=0.0.0.0
+      - OPENPENCIL_SERVER_ROOT=/data/documents
+      - OPENPENCIL_WEB_ROOT=/app/web
+      - OPENPENCIL_MAX_DOCUMENTS=20
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:7600/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+    restart: unless-stopped
+    stop_grace_period: 10s
+    deploy:
+      resources:
+        limits:
+          memory: 2G
+        reservations:
+          memory: 512M
