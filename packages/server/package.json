@@ -1,0 +1,42 @@
+{
+  "name": "@open-pencil/server",
+  "version": "0.13.2",
+  "license": "MIT",
+  "type": "module",
+  "imports": {
+    "#server/*": "./src/*"
+  },
+  "main": "./dist/index.mjs",
+  "bin": {
+    "openpencil-server": "./dist/index.mjs",
+    "openpencil-server-deno": "./src/deno-entry.ts"
+  },
+  "files": [
+    "dist",
+    "src/deno-entry.ts"
+  ],
+  "scripts": {
+    "build": "bunx tsdown --config tsdown.config.ts",
+    "prepublishOnly": "bun run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/open-pencil/open-pencil.git",
+    "directory": "packages/server"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "dependencies": {
+    "@hono/node-server": "^1.19.11",
+    "@modelcontextprotocol/sdk": "^1.27.1",
+    "@open-pencil/core": "workspace:*",
+    "@open-pencil/scene-graph": "workspace:*",
+    "hono": "^4.12.5",
+    "zod": "^4.3.6"
+  },
+  "devDependencies": {
+    "@types/node": "^25.3.2"
+  }
+}
