@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Add standalone `@open-pencil/server` package with REST API for document management, query, export, analysis, and tool execution. Serves the full web editor UI (equivalent to desktop) at the server root, with Docker deployment support.
+
 ### Changed
 
 - Add Figma-style page management in the Pages panel, including rename/delete actions and drag-and-drop page reordering.

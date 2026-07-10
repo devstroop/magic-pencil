@@ -40,6 +40,9 @@
       "#dom-css/*": [
         "./packages/dom-css/src/*"
       ],
+      "#server/*": [
+        "./packages/server/src/*"
+      ],
       "#tests/*": [
         "./tests/*"
       ],
