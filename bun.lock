@@ -267,6 +267,25 @@
         "typescript": "~5.8.3",
       },
     },
+    "packages/server": {
+      "name": "@open-pencil/server",
+      "version": "0.13.2",
+      "bin": {
+        "openpencil-server": "./dist/index.mjs",
+        "openpencil-server-deno": "./src/deno-entry.ts",
+      },
+      "dependencies": {
+        "@hono/node-server": "^1.19.11",
+        "@modelcontextprotocol/sdk": "^1.27.1",
+        "@open-pencil/core": "workspace:*",
+        "@open-pencil/scene-graph": "workspace:*",
+        "hono": "^4.12.5",
+        "zod": "^4.3.6",
+      },
+      "devDependencies": {
+        "@types/node": "^25.3.2",
+      },
+    },
     "packages/vue": {
       "name": "@open-pencil/vue",
       "version": "0.13.2",
@@ -876,6 +895,8 @@
     "@open-pencil/pen": ["@open-pencil/pen@workspace:packages/pen"],
 
     "@open-pencil/scene-graph": ["@open-pencil/scene-graph@workspace:packages/scene-graph"],
+
+    "@open-pencil/server": ["@open-pencil/server@workspace:packages/server"],
 
     "@open-pencil/vue": ["@open-pencil/vue@workspace:packages/vue"],
 
